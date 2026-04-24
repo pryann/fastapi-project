@@ -1,5 +1,5 @@
 from datetime import datetime
-import uuid
+from uuid import UUID, uuid4
 from humps import camel
 
 from sqlalchemy import Uuid, DateTime, Integer, func
@@ -18,7 +18,7 @@ class CustomBaseModel(Base):
     __abstract__ = True
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    uuid: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), unique=True, default=uuid.uuid4)
+    uuid: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), unique=True, default=uuid4)
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=func.current_timestamp())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, nullable=False, default=func.current_timestamp(), onupdate=func.current_timestamp()

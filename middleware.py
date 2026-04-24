@@ -20,9 +20,9 @@ from config import Settings
 def setup_request_log_middleware(app: FastAPI) -> None:
     @app.middleware("http")
     async def log_request(request: Request, call_next):
-        start_time = time.time()
+        start_time = time()
         response = await call_next(request)
-        stop_time = time.time()
+        stop_time = time()
         duration = f"{(stop_time - start_time):.6f}s"
 
         request_info = f"{request.method} {request.url.path}"
