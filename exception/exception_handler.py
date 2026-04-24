@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from exception.custom_exceptions import AlreadyExistsError, NotFoundError
 
 
-def generate_response(status_code: int, message: str) -> dict:
+def generate_response(status_code: int, message: str) -> JSONResponse:
     if status_code == 500:
         logging.error(f"Internale Server Error! message: {message}, status: {status_code}")
     return JSONResponse(
